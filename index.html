@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshya Gupta</title>
+<meta name="claude:search" content="A personal portfolio website for a geology and AI student, laid out like a geological survey map sheet. A 3D contour-lined mountain terrain turns slowly at the top beside a legend panel with a photo, name and links; below are skills drawn as rock units, filterable project cards with code and live links, experience, education and contact. Also known as a résumé site or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site, calm and exact like a printed survey sheet
+   IDEA a geological survey map sheet come to life: map face, legend, map units, record, scale bar
+   PICTURE a 3D Himalayan-style terrain with contour lines, slowly turning, an epicentre ring spreading across it
+   COLOUR land paper, sea blue, contour brown, magenta for the epicentre; night version of the same sheet
+   TYPE Overpass 800 for names, Overpass 400/600 for text
+   LAYOUT terrain full bleed, legend panel top-left like a map key; on phone terrain band then panel */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e3edf0);--soft:light-dark(#4f6470,#9fb4bd);--sea:light-dark(#bfe3ee,#123542);--line:light-dark(#a8551b,#d39a68);--mag:light-dark(#d6127e,#ff5aa8);--panel:light-dark(#fffff8,#10252f);--rule:light-dark(#d9d6c4,#24414e);--lo:light-dark(#e9efe0,#173540);--hi:light-dark(#e3c9a2,#3d4a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);margin:10px 0 0;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{text-decoration:none;color:var(--soft);font-weight:600;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+</style>
+<nav><div class="wrap"><b>Lakshya Gupta</b><a href="#legend">Skills</a><a href="#work">Projects</a><a href="#record">Record</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{position:relative;background:var(--sea);min-height:min(88svh,780px);overflow:hidden}
+.hero .fig{position:absolute;inset:0;cursor:grab}
+.hero canvas{width:100%!important;height:100%!important;display:block}
+.key{position:relative;z-index:2;margin:clamp(16px,4vw,48px) max(5vw,16px);max-width:420px;background:var(--panel);border:1.5px solid var(--ink);padding:22px 24px 24px;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.key .top{display:flex;gap:18px;align-items:center}
+.key img{width:104px;height:104px;object-fit:cover;border:1.5px solid var(--ink);flex:none}
+.key h1{font-size:clamp(34px,4.6vw,48px)}
+.key p{margin:14px 0 0;color:var(--soft)}
+.key .sheet{font-size:13px;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;background:var(--panel);transition:transform .15s,box-shadow .15s}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--mag)}
+.btn:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.hint{position:absolute;right:max(5vw,16px);bottom:16px;z-index:2;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:4px 10px;border:1px solid var(--rule)}
+@media(max-width:600px){.hero{min-height:0;display:flex;flex-direction:column}.hero .fig{position:relative;height:320px;order:1}.key{order:2;margin:0;max-width:none;border-inline:0;box-shadow:none}.hint{bottom:auto;top:284px}}
+</style>
+<header class="hero">
+  <div class="fig" id="map" aria-label="3D contour map of generated mountain terrain with a spreading epicentre ring"></div>
+  <div class="key">
+    <div class="sheet"><span>Sheet 1 of 1</span><span>Roorkee, Uttarakhand</span></div>
+    <div class="top">
+      <img src="me.jpg" alt="Lakshya Gupta speaking at a podium at IIT Roorkee">
+      <h1>Lakshya Gupta</h1>
+    </div>
+    <p>Geological Technology student at IIT Roorkee. I build AI agents and the guardrails around them, train models on images and signals, and still get distracted by seismograms.</p>
+    <div class="btns">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="https://github.com/Lakshya44444">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/lakshya-gupta-iitr">LinkedIn</a>
+    </div>
+  </div>
+  <span class="hint">Drag to turn the terrain</span>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{margin:0 0 14px;font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:22px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.facts span{color:var(--soft);font-size:14px}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap about">
+  <h2>From rocks to agents, and back to the ground</h2>
+  <div>
+    <p>I'm in the Integrated M.Tech programme in Geological Technology at IIT Roorkee. Field geology taught me to read noisy evidence carefully; machine learning gave me a way to do it at scale.</p>
+    <p>Most of what I build now is agentic: LLM systems with LangGraph and LangChain, and the parts people skip, like checking what an agent is about to do, catching hallucinations and auditing retrieval. Alongside that I work on deep learning for seismic signals, mostly in PyTorch on HPC clusters.</p>
+    <div class="facts">
+      <div><strong>40+</strong><span>public repositories</span></div>
+      <div><strong>8.13</strong><span>CGPA, IIT Roorkee</span></div>
+      <div><strong>ICED</strong><span>Research Intern, 2026</span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#legend{background:color-mix(in srgb,var(--sea) 45%,var(--bg))}
+.units{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.unit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--panel);border:1.5px solid var(--ink);padding:18px}
+.unit svg{width:64px;height:84px;border:1.5px solid var(--ink)}
+.unit h3{font-size:20px;margin-bottom:6px}
+.unit code{font:600 13px Overpass,sans-serif;color:var(--mag)}
+.unit ul{margin:8px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.unit li{padding:2px 0}
+@media(max-width:900px){.units{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="legend"><div class="wrap">
+  <h2>Legend</h2>
+  <p class="lead">What I work with, drawn as rock units. Youngest on the left: that's where most of my time goes now.</p>
+  <div class="units">
+    <div class="unit"><svg viewBox="0 0 64 84" aria-hidden="true"><defs><pattern id="pl" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#f1dcc4"/><path d="M0 0H16M0 5H16M4 0V5M12 5V10" stroke="#9a6a4f"/></pattern></defs><rect width="64" height="84" fill="url(#pl)"/></svg>
+      <div><code>Unit C</code><h3>Agents &amp; LLMs</h3><ul><li>LangGraph, LangChain, LangSmith</li><li>RAG, FAISS, NLI verification</li><li>LLM evals and guardrails</li></ul></div></div>
+    <div class="unit"><svg viewBox="0 0 64 84" aria-hidden="true"><defs><pattern id="ps" width="14" height="7" patternUnits="userSpaceOnUse"><rect width="14" height="7" fill="#dde3e6"/><path d="M1 3.5h6M9 3.5h4" stroke="#4f6470" stroke-width="1.2"/></pattern></defs><rect width="64" height="84" fill="url(#ps)"/></svg>
+      <div><code>Unit B</code><h3>Deep learning &amp; vision</h3><ul><li>PyTorch, TensorFlow, scikit-learn</li><li>Detection, ANPR, multimodal models</li><li>Recommenders, gradient boosting</li></ul></div></div>
+    <div class="unit"><svg viewBox="0 0 64 84" aria-hidden="true"><defs><pattern id="pd" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#efe5c9"/><circle cx="2.5" cy="3" r="1" fill="#8a7448"/><circle cx="7.5" cy="7.5" r="1" fill="#8a7448"/></pattern></defs><rect width="64" height="84" fill="url(#pd)"/></svg>
+      <div><code>Unit A</code><h3>Geology &amp; seismology</h3><ul><li>ObsPy, DAS and waveform data</li><li>Rock physics, Monte Carlo</li><li>Linux, SLURM, HPC</li></ul></div></div>
+  </div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filters button{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1.5px solid var(--ink);padding:20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--mag)}
+.card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card .code{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:26px;padding:0 8px;background:var(--mag);color:#fff;font-weight:800;font-size:13px}
+.card .where{font-size:13px;color:var(--soft);text-align:right}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0 0 14px;color:var(--soft);font-size:15px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--line);padding:1px 8px}
+.links{display:flex;gap:16px;margin-top:14px;font-weight:600;font-size:15px}
+.links a{text-decoration:none;border-bottom:1.5px solid var(--ink);padding:6px 0}
+.links a:hover{color:var(--mag);border-color:var(--mag)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Map units: things I've built</h2>
+  <p class="lead">Fifteen projects from hackathons, courses and my own curiosity. Every card links to its code; the ones with a live link run in your browser.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button id="f-all" data-f="all" aria-pressed="true">All</button>
+    <button id="f-c" data-f="C" aria-pressed="false">Agents &amp; LLMs</button>
+    <button id="f-b" data-f="B" aria-pressed="false">Vision &amp; ML</button>
+    <button id="f-a" data-f="A" aria-pressed="false">Earth science</button>
+    <button id="f-w" data-f="W" aria-pressed="false">Web &amp; systems</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#record{background:var(--ink);color:var(--bg)}
+#record h2{color:var(--bg)}
+.rows{margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.row time{font-weight:800;font-size:18px;white-space:nowrap}
+.row h3{font-size:20px}
+.row p{margin:4px 0 0;opacity:.75}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="record"><div class="wrap">
+  <h2>Record</h2>
+  <div class="rows">
+    <div class="row"><time>Apr–Aug 2026</time><div><h3>Research Intern, ICED, IIT Roorkee</h3></div></div>
+    <div class="row"><time>2024–2029</time><div><h3>Integrated M.Tech, Geological Technology</h3><p>Indian Institute of Technology Roorkee · CGPA 8.13</p></div></div>
+    <div class="row"><time>2026</time><div><h3>Hackathons</h3><p>Flipkart × Bengaluru Traffic Police (Round 2, DrishtiAI) · Amazon AI Cyber Security (ScamTrail) · SciX India (prototype stage) · Rajiv Intra-Bhawan</p></div></div>
+  </div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.contact p{font-size:17px;color:var(--soft);max-width:52ch}
+.clinks{display:grid;gap:10px}
+.clinks a{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;border-bottom:1.5px solid var(--ink);text-decoration:none;font-weight:600}
+.clinks a:hover span{color:var(--mag)}
+.clinks small{color:var(--soft);font-weight:400;overflow-wrap:anywhere;text-align:right}
+footer{border-top:1px solid var(--rule);padding:18px max(5vw,16px);font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.scale{display:flex;align-items:center;gap:8px}
+.scale i{display:inline-block;width:120px;height:8px;background:linear-gradient(90deg,var(--ink) 25%,transparent 25% 50%,var(--ink) 50% 75%,transparent 75%);border:1px solid var(--ink)}
+@media(max-width:700px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap contact">
+  <div><h2>Say hello</h2><p>Happy to talk about agents, seismic deep learning, internships or a project you think I'd like. Email is quickest.</p></div>
+  <div class="clinks">
+    <a href="mailto:lakshya_g@es.iitr.ac.in"><span>Email</span><small>lakshya_g@es.iitr.ac.in</small></a>
+    <a href="https://linkedin.com/in/lakshya-gupta-iitr"><span>LinkedIn</span><small>lakshya-gupta-iitr</small></a>
+    <a href="https://github.com/Lakshya44444"><span>GitHub</span><small>Lakshya44444</small></a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>Lakshya Gupta · IIT Roorkee</span><span class="scale"><i></i>scale: one rock hammer</span><span>Terrain on the map is generated, not surveyed.</span></div></footer>
+
+<script>
+{
+  const G = 'https://github.com/Lakshya44444/';
+  const P = [
+    {u:'C',c:'Ae',t:'Aether',w:'Own project',d:'A runtime control plane for AI systems that take actions. It scores the request, the answer and the action about to happen, weighs impact against reversibility, and returns ALLOW, WARN, REDACT, ESCALATE or BLOCK with a hash-chained audit record.',g:['LLM safety','Agents','Python'],r:'aether'},
+    {u:'C',c:'St',t:'ScamTrail',w:'Amazon AI Cyber Security Hackathon',d:'UPI scam detection that follows the whole scam journey, from first contact through pressure to payment, instead of judging one message. On-device journey tracking plus a gradient-boosting risk engine with conformal risk tiers, stepping in before the PIN.',g:['Kotlin','Gradient boosting','Conformal'],r:'cyber'},
+    {u:'C',c:'Hh',t:'Hallucination Hunter',w:'Hostel Council',d:'Checks every claim in an LLM answer against your source documents and marks it supported, contradicted or unverifiable, with the evidence. Runs fully local with FAISS retrieval and a DeBERTa NLI model; no API keys.',g:['RAG','FAISS','NLI'],r:'Hostel-council-Hallucination-Hunter'},
+    {u:'C',c:'Ra',t:'RAG Retrieval Auditor',w:'Hostel Council',d:'Audits the retrieval step before generation: splits a query into aspects, builds a coverage matrix against the retrieved chunks, flags noise, finds missed evidence in the index and gives a transparent 0–100 integrity score.',g:['RAG','Embeddings','Evals'],r:'Hostel-Council-RAGAudit'},
+    {u:'C',c:'Sa',t:'SahayakAI',w:'Welfare-scheme chatbot',d:'A multilingual chatbot that finds the government schemes a rural user qualifies for, in Hindi, Tamil, Bengali, Marathi, English or Hinglish, over web, WhatsApp and SMS, with a document checklist. Runs entirely on free tiers.',g:['Groq','Gemini','Twilio'],r:'AI-Based-Multilingual-Chatbot'},
+    {u:'B',c:'Dr',t:'DrishtiAI',w:'Flipkart × Bengaluru Traffic Police, Round 2',d:'Turns existing traffic cameras into an enforcement assistant: detects road users, classifies violations, reads number plates, blurs faces and produces tamper-evident e-challan evidence on a live command-centre dashboard.',g:['Computer vision','ANPR','Dashboard'],r:'DrishtiAI'},
+    {u:'B',c:'Sv',t:'Satellite Eyes',w:'Rajiv Intra-Bhawan Hackathon 2026',d:'Property valuation that fuses tabular housing data with satellite imagery of the neighbourhood in one multimodal model, reaching R² 0.884.',g:['Multimodal','CNN','Tabular'],r:'satellite-eyes-real-estate'},
+    {u:'B',c:'Nf',t:'Netflix Prize recommender',w:'Own project',d:'A movie recommender on the full Netflix Prize data: 100 million ratings, 480k users, 17,770 films. Four models compared on RMSE, MAP@10 and NDCG@10, with explained Top-K lists.',g:['Recommenders','Matrix factorisation'],r:'Netflix_Prize_Technical'},
+    {u:'B',c:'Si',t:'Support Integrity Auditor',w:'Own project',d:'Finds CRM tickets whose assigned priority contradicts their content, with no labels to start from: it bootstraps pseudo-labels from 20,000 raw tickets, fine-tunes a classifier and writes an evidence dossier for each flag.',g:['Self-supervised','NLP','Streamlit'],r:'support-integrity-auditor',l:'https://support-integrity-auditor-wzezsk7w4wgftjra59vmcf.streamlit.app/'},
+    {u:'A',c:'Dn',t:'Denoising DAS with seisDAE',w:'Course project, ESC-351',d:'Retrained seisDAE on the public Ridgecrest fibre-optic (DAS) dataset from scratch and by fine-tuning, over three seeds, and compared it with jDAS and a 2-D U-Net. Reproducible on a laptop CPU in about 15 minutes.',g:['PyTorch','DAS','U-Net'],r:'seisdae-das'},
+    {u:'A',c:'Sp',t:'Serpentinization source layer',w:'Final project',d:'A density-based serpentinization model calibrated on a global rock-physics compilation, validated study by study, then applied to Indian ultramafic rocks with per-locality Monte Carlo probabilities, as a screening layer for natural hydrogen.',g:['Rock physics','Monte Carlo','Validation'],r:'serp_ds'},
+    {u:'A',c:'Fd',t:'Seismic fault detection',w:'Own project',d:'Extracts faults from seismic images with computer vision, then reasons about structural risk with a graph neural network over the fault network.',g:['CV','GNN','Seismic'],r:'protean_geo_platform'},
+    {u:'W',c:'P2',t:'P2P Web Share',w:'Own project',d:'Direct browser-to-browser file transfer over WebRTC. A small Socket.io server only brokers the handshake; it never sees or stores a byte of the file.',g:['WebRTC','Socket.io'],r:'P2P-Web-Share',l:'https://p2-p-web-share-two.vercel.app'},
+    {u:'W',c:'Cr',t:'Campus Ride',w:'Own project',d:'A real-time ride platform modelled on IIT Roorkee’s e-rickshaws: passengers request, drivers accept, and every status change arrives live over WebSockets.',g:['WebSockets','Full stack'],r:'Real-Time-Campus-Mobility-platform',l:'https://real-time-campus-mobility-platform-production.up.railway.app'},
+    {u:'W',c:'Rv',t:'Repo Structure Visualiser',w:'Own project',d:'Scans a local or GitHub repository without running it and draws an interactive dependency graph with code metrics, circular-dependency detection, hotspots and AI summaries of files.',g:['Static analysis','React','Graphs'],r:'Repository-Structure-Analysis-and-Visualization-System'}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const grid = document.getElementById('grid');
+  const render = f => {
+    grid.innerHTML = P.filter(p => f === 'all' || p.u === f).map(p => `<article class="card"><div class="head"><span class="code">${esc(p.c)}</span><span class="where">${esc(p.w)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.g.map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="links"><a href="${G + esc(p.r)}">Code</a>${p.l ? `<a href="${esc(p.l)}">Live</a>` : ''}</div></article>`).join('');
+  };
+  render('all');
+  for (const b of document.querySelectorAll('.filters button')) b.addEventListener('click', () => {
+    for (const o of document.querySelectorAll('.filters button')) o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+    render(b.dataset.f);
+  });
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const box = document.getElementById('map');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const peaks = Array.from({length: 10}, () => ({x: .25 + rnd() * .7, y: .1 + rnd() * .8, h: .45 + rnd() * .75, r: .08 + rnd() * .14}));
+  const height = (u, v) => {
+    let z = .25 * u;
+    for (const p of peaks) z += p.h * Math.exp(-(((u - p.x) ** 2) + ((v - p.y) ** 2)) / (p.r ** 2));
+    z += .04 * Math.sin(u * 23 + v * 7) + .03 * Math.sin(v * 31 - u * 11);
+    z -= .7 * Math.exp(-((v - .7 - .12 * Math.sin(u * 6)) ** 2) / .003);
+    return Math.max(z, 0);
+  };
+  const probe = document.createElement('i');
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+  const col = n => {
+    probe.style.color = `var(${n})`;
+    const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [136, 136, 136];
+    return new THREE.Color(m[0] / 255, m[1] / 255, m[2] / 255);
+  };
+  if (window.THREE) {
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({antialias: true, alpha: true}); } catch (e) { renderer = null; }
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      box.appendChild(renderer.domElement);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+      const N = 180, S = 10, H = 1.7;
+      const geo = new THREE.PlaneGeometry(S, S, N, N);
+      geo.rotateX(-Math.PI / 2);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const u = pos.getX(i) / S + .5, v = pos.getZ(i) / S + .5;
+        pos.setY(i, height(u, v) * H);
+      }
+      geo.computeVertexNormals();
+      const uni = {uT: {value: 0}, uLo: {value: col('--lo')}, uHi: {value: col('--hi')}, uSea: {value: col('--sea')}, uLine: {value: col('--line')}, uMag: {value: col('--mag')}, uMax: {value: H * 1.3}};
+      const mat = new THREE.ShaderMaterial({
+        uniforms: uni,
+        extensions: {derivatives: true},
+        vertexShader: `varying float vH;varying vec3 vN;varying vec2 vUv;
+          void main(){vH=position.y;vN=normal;vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+        fragmentShader: `uniform float uT,uMax;uniform vec3 uLo,uHi,uSea,uLine,uMag;varying float vH;varying vec3 vN;varying vec2 vUv;
+          void main(){
+            vec3 base=mix(uLo,uHi,smoothstep(0.0,uMax,vH));
+            float shade=.62+.38*max(dot(normalize(vN),normalize(vec3(-.6,1.,.4))),0.);
+            vec3 c=base*shade;
+            if(vH<.015)c=uSea*.86+uLine*.06;
+            float k=vH*9.;float f=abs(fract(k-.5)-.5)/fwidth(k);float ln=1.-min(f,1.);
+            float k5=vH*1.8;float f5=abs(fract(k5-.5)-.5)/fwidth(k5);float ln5=1.-min(f5/1.8,1.);
+            c=mix(c,uLine,max(ln*.55,ln5*.95)*step(.015,vH));
+            float d=distance(vUv,vec2(.62,.42));float r=fract(uT*.18)*.42;
+            float ring=1.-smoothstep(0.,.006,abs(d-r));
+            c=mix(c,uMag,ring*(1.-r/.42)*.9);
+            float dot0=1.-smoothstep(.006,.011,d);c=mix(c,uMag,dot0);
+            gl_FragColor=vec4(c,1.);
+          }`
+      });
+      const mesh = new THREE.Group();
+      mesh.add(new THREE.Mesh(geo, mat));
+      const wall = [], base = -.5, stepW = S / N;
+      const edge = (fx, fz) => { for (let k = 0; k < N; k++) {
+        const a = fx(k), b = fx(k + 1), za = fz(k), zb = fz(k + 1);
+        const ha = height(a / S + .5, za / S + .5) * H, hb = height(b / S + .5, zb / S + .5) * H;
+        wall.push(a, ha, za, b, hb, zb, b, base, zb, a, ha, za, b, base, zb, a, base, za);
+      } };
+      const h2 = S / 2;
+      edge(k => -h2 + k * stepW, () => h2);
+      edge(k => h2 - k * stepW, () => -h2);
+      edge(() => h2, k => h2 - k * stepW);
+      edge(() => -h2, k => -h2 + k * stepW);
+      const wg = new THREE.BufferGeometry();
+      wg.setAttribute('position', new THREE.Float32BufferAttribute(wall, 3));
+      const wmat = new THREE.MeshBasicMaterial({color: col('--line'), side: THREE.DoubleSide});
+      mesh.add(new THREE.Mesh(wg, wmat));
+      scene.add(mesh);
+      let rotY = -.5, dragX = null, tilt = 0, aim = 0;
+      const place = () => {
+        const W = box.clientWidth, Hh = box.clientHeight;
+        if (!W || !Hh) return;
+        renderer.setSize(W, Hh, false);
+        camera.aspect = W / Hh;
+        const wide = W > 900;
+        camera.position.set(0, wide ? 9.5 : 12.5, wide ? 14 : 18.5);
+        camera.lookAt(0, -.4, 0);
+        mesh.position.x = wide ? 3 : 0;
+        camera.updateProjectionMatrix();
+      };
+      const recolor = () => { uni.uLo.value = col('--lo'); uni.uHi.value = col('--hi'); uni.uSea.value = col('--sea'); uni.uLine.value = col('--line'); uni.uMag.value = col('--mag'); wmat.color = col('--line'); };
+      const ro = new ResizeObserver(place);
+      ro.observe(box);
+      const mo = new MutationObserver(recolor);
+      mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
+      box.addEventListener('pointerdown', e => { dragX = e.clientX; box.setPointerCapture(e.pointerId); });
+      box.addEventListener('pointermove', e => {
+        aim = (e.clientY / innerHeight - .5) * .25;
+        if (dragX !== null) { rotY += (e.clientX - dragX) * .006; dragX = e.clientX; }
+      });
+      box.addEventListener('pointerup', () => { dragX = null; });
+      let visible = true;
+      const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+      io.observe(box);
+      const clock = new THREE.Clock();
+      const frame = () => {
+        requestAnimationFrame(frame);
+        if (!visible) return;
+        const dt = clock.getDelta();
+        if (!still) { uni.uT.value += dt; if (dragX === null) rotY += dt * .06; }
+        tilt += (aim - tilt) * .05;
+        mesh.rotation.y = rotY;
+        mesh.rotation.x = tilt;
+        renderer.render(scene, camera);
+      };
+      place();
+      frame();
+    }
+  }
+}
+</script>
+</body>
+</html>
