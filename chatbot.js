@@ -31,6 +31,8 @@
 .cb-open svg{width:88px;height:88px;transition:transform .25s}
 .cb-open:hover svg{transform:translateY(-5px) rotate(-4deg)}
 .cb-open:hover span{border-color:var(--mag)}
+.cb-open.slim span{opacity:0;transition:opacity .2s}
+.cb-open.slim:hover span,.cb-open.slim:focus-visible span{opacity:1}
 .cb header svg{width:42px;height:42px;flex:none}
 .pb-eyes{transform-box:fill-box;transform-origin:center;animation:pb-blink 4.5s infinite}
 .pb-hand{transform-origin:80px 60px}
@@ -188,6 +190,8 @@
     box.hidden = false; openBtn.hidden = true; input.focus();
     fetch(API + '/health').catch(() => {});  // wakes the free server early
   };
+  // After the top of the page only Pebble stays; the label comes back on hover.
+  addEventListener('scroll', () => openBtn.classList.toggle('slim', scrollY > 300), {passive: true});
   const close = () => { box.hidden = true; openBtn.hidden = false; openBtn.focus(); };
   closeBtn.onclick = close;
   newBtn.onclick = () => {
