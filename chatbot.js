@@ -2,7 +2,7 @@
 (() => {
   // After deploying on Render, put your server URL between the quotes.
   // While it is empty, the live site hides the chatbot, so visitors never see a broken chat.
-  const LIVE_API = '';
+  const LIVE_API = 'https://lakshya-portfolio-chatbot.onrender.com';
   const isLocal = ['', 'localhost', '127.0.0.1'].includes(location.hostname);
   if (!isLocal && !LIVE_API) return;
   const API = isLocal ? 'http://127.0.0.1:8000' : LIVE_API;
