@@ -93,14 +93,9 @@
   box.append(head, log, form);
   document.body.append(openBtn, box);
 
-  // Memory: kept in this browser tab, so a page reload does not lose the chat.
-  const KEY = 'lakshya-chat';
+  // Memory: lasts while the page is open. Opening the site again starts a new chat.
   let history = [], memory = '';
-  try {
-    const old = JSON.parse(sessionStorage.getItem(KEY));
-    if (old && Array.isArray(old.history)) { history = old.history; memory = String(old.memory || ''); }
-  } catch (e) { /* storage is blocked: the chat still works */ }
-  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({history: history.slice(-40), memory})); } catch (e) {} };
+  try { sessionStorage.removeItem('lakshya-chat'); } catch (e) { /* storage is blocked */ }
   const toEnd = () => { log.scrollTop = log.scrollHeight; };
   const add = (text, cls) => { const m = el('div', cls, text); log.append(m); toEnd(); return m; };
 
@@ -124,8 +119,7 @@
     b.onclick = () => send(q);
     starters.append(b);
   }
-  if (history.length) for (const m of history) showText(add('', m.role === 'user' ? 'cb-msg me' : 'cb-msg'), m.content);
-  else log.append(starters);
+  log.append(starters);
 
   let busy = false;
   async function send(question) {
@@ -173,7 +167,6 @@
       if (!finished) throw new Error('cut');
       history.push({role: 'assistant', content: answer.slice(0, 2000)});
       memory = newMemory;
-      save();
     } catch (err) {
       history.pop();
       add(err.message === 'limit'
@@ -196,7 +189,7 @@
   closeBtn.onclick = close;
   newBtn.onclick = () => {
     if (busy) return;
-    history = []; memory = ''; save();
+    history = []; memory = '';
     while (log.children.length > 1) log.lastChild.remove();
     log.append(starters); input.focus();
   };
